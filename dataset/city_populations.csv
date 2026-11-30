@@ -1,0 +1,30 @@
+city,country,osm_country,region,comparison_groups,population,population_note,osm_search_name
+Roma,Italia,Italy,Lazio,Italy;Europe,2745062,"Italy list: 2,745,062; Europe list: approximately 2,745,000",Rome
+Milano,Italia,Italy,Lombardia,Italy,1362863,,Milan
+Napoli,Italia,Italy,Campania,Italy,905050,,Naples
+Torino,Italia,Italy,Piemonte,Italy,855654,,Turin
+Palermo,Italia,Italy,Sicilia,Italy,626273,,Palermo
+Genova,Italia,Italy,Liguria,Italy,566247,,Genoa
+Bologna,Italia,Italy,Emilia-Romagna,Italy,391473,,Bologna
+Firenze,Italia,Italy,Toscana,Italy,361625,,Florence
+Bari,Italia,Italy,Puglia,Italy,316248,,Bari
+Catania,Italia,Italy,Sicilia,Italy,296984,,Catania
+Istanbul,Turchia,Turkey,,Europe,15790000,"Transcontinental; approximately 10 million on the European side",Istanbul
+Mosca,Russia,Russia,,Europe,13270000,Largest city entirely in Europe,Moscow
+Londra,Regno Unito,United Kingdom,,Europe,8950000,Population refers to Greater London,London
+Berlino,Germania,Germany,,Europe,3910000,Most populous city in the European Union,Berlin
+Madrid,Spagna,Spain,,Europe,3510000,,Madrid
+Kyiv,Ucraina,Ukraine,,Europe,2950000,,Kyiv
+Parigi,Francia,France,,Europe,2048000,"Central municipality; urban area exceeds 11 million",Paris
+Vienna,Austria,Austria,,Europe,2041000,,Vienna
+Minsk,Bielorussia,Belarus,,Europe,1995000,,Minsk
+Giacarta,Indonesia,Indonesia,,World,41910000,Approximate population; geographic definition not specified,Jakarta
+Dacca,Bangladesh,Bangladesh,,World,36590000,Approximate population; geographic definition not specified,Dhaka
+Tokyo,Giappone,Japan,,World,33410000,Approximate population; geographic definition not specified,Tokyo
+Delhi,India,India,,World,30220000,Approximate population; geographic definition not specified,Delhi
+Shanghai,Cina,China,,World,29560000,Approximate population; geographic definition not specified,Shanghai
+Il Cairo,Egitto,Egypt,,World,25570000,Approximate population; geographic definition not specified,Cairo
+Manila,Filippine,Philippines,,World,24740000,Approximate population; geographic definition not specified,Manila
+Città del Messico,Messico,Mexico,,World,22500000,Approximate population; geographic definition not specified,Mexico City
+San Paolo,Brasile,Brazil,,World,22400000,Approximate population; geographic definition not specified,Sao Paulo
+Kinshasa,Rep. Dem. del Congo,"Democratic Republic of the Congo",,World,21850000,Approximate population; geographic definition not specified,Kinshasa
