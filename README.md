@@ -21,7 +21,7 @@ uv run pytest
 
 ## Run the index
 
-The app uses the two datasets in `dataset/` directly:
+The app uses the supplied files in `dataset/` directly:
 
 - `nil.geojson`: Milan NIL polygons. The app joins them by `ID_NIL`.
 - `ds205_dati_quartieri_2011_2024_.json`: yearly neighborhood statistics. The latest year with a valid NIL ID is joined by `NIL`; currently this is 2024. Population is shown as context and does not change the score.
@@ -29,7 +29,7 @@ The app uses the two datasets in `dataset/` directly:
 
 Start the app to view the bundled default places dataset, or choose place categories and click **Fetch OSM places and calculate index** to query OpenStreetMap again. The Overpass query covers the bounding rectangle of Milan's boundary layer. Returned place coordinates are assigned to a NIL polygon, which filters out results outside the city boundaries.
 
-After a successful fetch, choose **Save places to the dataset folder** to archive the OSM records as a timestamped JSON file in `dataset/`. You can also download the place records as CSV or JSON. Later, upload either format in the sidebar and click **Analyze uploaded places** to recreate the neighborhood results without querying Overpass again.
+After a successful fetch, choose **Save places to the dataset folder** to archive the OSM records as a timestamped JSON file in `dataset/`. You can also download the place records as CSV or JSON. The bundled CSV remains the default starting dataset on a fresh app session.
 
 ## Method
 

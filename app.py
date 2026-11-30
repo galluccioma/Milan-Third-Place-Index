@@ -12,7 +12,7 @@ import streamlit as st
 from milan_tpi import (
     CATEGORY_TAGS,
     fetch_places,
-    load_places_file,
+    load_places_csv,
     load_neighborhood_stats,
     load_sections,
     map_features,
@@ -76,7 +76,7 @@ def score_and_store_places(places, categories, source):
 
 if "scored_sections" not in st.session_state:
     try:
-        default_places = load_places_file(PLACES_FILE.name, PLACES_FILE.read_bytes())
+        default_places = load_places_csv(PLACES_FILE.read_bytes())
         default_categories = sorted({place["category"] for place in default_places})
         score_and_store_places(default_places, default_categories, PLACES_FILE.name)
     except (OSError, ValueError, pd.errors.ParserError) as error:

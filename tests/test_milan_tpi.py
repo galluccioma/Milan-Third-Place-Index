@@ -10,7 +10,7 @@ from milan_tpi import (
     CATEGORY_TAGS,
     build_overpass_query,
     fetch_places,
-    load_places_file,
+    load_places_csv,
     load_neighborhood_stats,
     load_sections,
     score_sections,
@@ -147,37 +147,17 @@ class MilanThirdPlaceIndexTests(unittest.TestCase):
         with self.assertRaisesRegex(requests.HTTPError, "queue is full"):
             fetch_places((45.4, 9.0, 45.5, 9.3), ["Cultural Venues"])
 
-    def test_load_places_file_accepts_saved_json_and_csv(self):
-        record = {
-            "osm_id": "node/12",
-            "name": "Example Cafe",
-            "category": "Traditional (Food & Beverage)",
-            "longitude": 9.18,
-            "latitude": 45.46,
-        }
-        json_file = json.dumps({"places": [record]}).encode("utf-8")
+    def test_load_places_csv_reads_bundled_place_records(self):
         csv_file = (
             "osm_id,name,category,longitude,latitude\n"
             "node/12,Example Cafe,Traditional (Food & Beverage),9.18,45.46\n"
         ).encode("utf-8")
 
-        loaded_json = load_places_file("places.json", json_file)
-        loaded_csv = load_places_file("places.csv", csv_file)
-        self.assertEqual(loaded_json[0]["osm_id"], record["osm_id"])
-        self.assertEqual(loaded_json[0]["activity"], "Unknown activity")
-        self.assertEqual(loaded_csv[0]["osm_tag"], "unknown")
+        places = load_places_csv(csv_file)
 
-    def test_load_places_file_rejects_invalid_coordinates(self):
-        record = {
-            "osm_id": "node/12",
-            "name": "Example Cafe",
-            "category": "Traditional (Food & Beverage)",
-            "longitude": 999,
-            "latitude": 45.46,
-        }
-
-        with self.assertRaisesRegex(ValueError, "invalid coordinates"):
-            load_places_file("places.json", json.dumps([record]).encode("utf-8"))
+        self.assertEqual(len(places), 1)
+        self.assertEqual(places[0]["osm_id"], "node/12")
+        self.assertEqual(places[0]["activity"], "Unknown activity")
 
     def test_bundled_milan_datasets_join_by_nil_id(self):
         project_dir = Path(__file__).parents[1]

@@ -306,32 +306,15 @@ def fetch_places(
     return _parse_places(_request_overpass(query, endpoint), categories)
 
 
-def load_places_file(filename: str, content: bytes) -> list[dict[str, Any]]:
-    """Load previously exported place records from the app's CSV or JSON format."""
-    suffix = filename.lower().rsplit(".", maxsplit=1)[-1]
-    if suffix == "csv":
-        try:
-            records = pd.read_csv(io.BytesIO(content)).to_dict(orient="records")
-        except pd.errors.EmptyDataError as error:
-            raise ValueError("The uploaded places CSV is empty.") from error
-    elif suffix == "json":
-        try:
-            payload = json.loads(content.decode("utf-8-sig"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as error:
-            raise ValueError("The uploaded places JSON is invalid.") from error
-        if isinstance(payload, dict) and payload.get("format") not in (
-            None,
-            "milan-third-place-index-places-v1",
-        ):
-            raise ValueError("This JSON is not a supported Milan places file.")
-        records = payload.get("places") if isinstance(payload, dict) else payload
-        if not isinstance(records, list):
-            raise ValueError("The JSON must contain a list of places.")
-    else:
-        raise ValueError("Upload a saved places file in CSV or JSON format.")
+def load_places_csv(content: bytes) -> list[dict[str, Any]]:
+    """Load the bundled Milan OSM places CSV."""
+    try:
+        records = pd.read_csv(io.BytesIO(content)).to_dict(orient="records")
+    except pd.errors.EmptyDataError as error:
+        raise ValueError("The Milan places CSV is empty.") from error
 
     if not records:
-        raise ValueError("The uploaded file contains no place records.")
+        raise ValueError("The Milan places CSV contains no place records.")
 
     places: list[dict[str, Any]] = []
     for row_number, record in enumerate(records, start=1):
@@ -347,17 +330,17 @@ def load_places_file(filename: str, content: bytes) -> list[dict[str, Any]]:
             latitude = float(record["latitude"])
         except (KeyError, TypeError, ValueError) as error:
             raise ValueError(
-                f"Place record {row_number} needs osm_id, category, longitude, and latitude."
+                f"CSV row {row_number} needs osm_id, category, longitude, and latitude."
             ) from error
         if not osm_id or category not in CATEGORY_TAGS:
-            raise ValueError(f"Place record {row_number} has an invalid ID or category.")
+            raise ValueError(f"CSV row {row_number} has an invalid ID or category.")
         if (
             not math.isfinite(longitude)
             or not math.isfinite(latitude)
             or not -180 <= longitude <= 180
             or not -90 <= latitude <= 90
         ):
-            raise ValueError(f"Place record {row_number} has invalid coordinates.")
+            raise ValueError(f"CSV row {row_number} has invalid coordinates.")
 
         name = record.get("name", "Unnamed OSM place")
         if name is None or pd.isna(name):
