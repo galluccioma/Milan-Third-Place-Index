@@ -24,6 +24,7 @@ from ui import render_footer
 DATASET_DIR = Path(__file__).parent / "dataset"
 BOUNDARY_FILE = DATASET_DIR / "nil.geojson"
 STATISTICS_FILE = DATASET_DIR / "ds205_dati_quartieri_2011_2024_.json"
+PLACES_FILE = DATASET_DIR / "milan_osm_third_places.csv"
 
 st.set_page_config(page_title="Milan Third Place Index", page_icon="📍", layout="wide")
 st.title("Milan Third Place Index")
@@ -40,6 +41,7 @@ st.info(
 with st.sidebar:
     st.header("Data")
     st.caption("Boundaries: Milan NIL GeoJSON · Population context: 2024 neighborhood data")
+    st.caption(f"Default places: {PLACES_FILE.name}")
     st.markdown("[OpenStreetMap contributors](https://www.openstreetmap.org/copyright)")
 
 try:
@@ -59,28 +61,9 @@ except (OSError, json.JSONDecodeError, ValueError) as error:
     st.stop()
 
 st.caption(f"Loaded {len(sections):,} Milan NIL neighborhoods.")
-selected_categories = st.sidebar.multiselect(
-    "Place categories",
-    options=list(CATEGORY_TAGS),
-    default=list(CATEGORY_TAGS),
-)
-
-uploaded_places_file = st.sidebar.file_uploader(
-    "Upload previously saved places (CSV or JSON)",
-    type=("csv", "json"),
-)
-uploaded_places = None
-if uploaded_places_file is not None:
-    try:
-        uploaded_places = load_places_file(
-            uploaded_places_file.name, uploaded_places_file.getvalue()
-        )
-        st.sidebar.caption(f"Loaded {len(uploaded_places):,} place records.")
-    except (ValueError, pd.errors.ParserError) as error:
-        st.sidebar.error(f"Could not read the places file: {error}")
 
 
-def score_and_store_places(places, categories):
+def score_and_store_places(places, categories, source):
     scored, export_places = score_sections(sections, places)
     scored["places_per_1000_residents"] = (
         scored["total_places"] / scored["population"].replace(0, pd.NA) * 1000
@@ -88,16 +71,22 @@ def score_and_store_places(places, categories):
     st.session_state["scored_sections"] = scored
     st.session_state["export_places"] = export_places
     st.session_state["selected_categories"] = categories
+    st.session_state["places_source"] = source
 
 
-if uploaded_places is not None and st.sidebar.button(
-    "Analyze uploaded places", key="analyze_uploaded_places"
-):
+if "scored_sections" not in st.session_state:
     try:
-        uploaded_categories = sorted({place["category"] for place in uploaded_places})
-        score_and_store_places(uploaded_places, uploaded_categories)
-    except ValueError as error:
-        st.error(f"Unable to calculate the index from the uploaded file: {error}")
+        default_places = load_places_file(PLACES_FILE.name, PLACES_FILE.read_bytes())
+        default_categories = sorted({place["category"] for place in default_places})
+        score_and_store_places(default_places, default_categories, PLACES_FILE.name)
+    except (OSError, ValueError, pd.errors.ParserError) as error:
+        st.error(f"Could not load the default places dataset: {error}")
+
+selected_categories = st.sidebar.multiselect(
+    "Place categories",
+    options=list(CATEGORY_TAGS),
+    default=list(CATEGORY_TAGS),
+)
 
 if st.sidebar.button(
     "Fetch OSM places and calculate index",
@@ -107,7 +96,7 @@ if st.sidebar.button(
     try:
         with st.spinner("Querying OpenStreetMap and calculating section scores..."):
             places = fetch_places(overpass_bounds(sections), selected_categories)
-            score_and_store_places(places, selected_categories)
+            score_and_store_places(places, selected_categories, "Live Overpass query")
     except requests.RequestException as error:
         st.error(f"OpenStreetMap query failed: {error}")
     except ValueError as error:
@@ -118,6 +107,7 @@ if scored is None:
     render_footer()
     st.stop()
 
+st.caption(f"Place data source: {st.session_state.get('places_source', PLACES_FILE.name)}")
 top_left, top_right = st.columns(2)
 top_left.metric("Mapped OSM places", f"{int(scored['total_places'].sum()):,}")
 top_right.metric("NIL neighborhoods", f"{len(scored):,}")

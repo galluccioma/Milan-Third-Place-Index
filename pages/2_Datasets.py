@@ -17,20 +17,16 @@ def describe_dataset(path: Path) -> str:
         return "Polygon boundaries for Milan's Neighborhood Identity Units (NIL)."
     if path.name == "ds205_dati_quartieri_2011_2024_.json":
         return "Yearly Milan neighborhood population and demographic context."
-    if path.name == "city_populations.csv":
-        return "User-provided population figures and city comparison groups."
     if path.name.startswith("milan_osm_places_"):
         return "Saved OpenStreetMap places queried for the Milan neighborhood index."
-    if path.name.startswith("city_benchmark_"):
-        return "Saved city benchmark metadata and OpenStreetMap place records."
     return "Project dataset or saved analysis output."
 
 
 st.set_page_config(page_title="Datasets and Downloads", layout="wide")
 st.title("Datasets and downloads")
 st.write(
-    "Download the boundary, population, and activity data used by this project, "
-    "including saved OpenStreetMap queries and benchmark archives."
+    "Download the boundary, neighborhood population, and place data used by this "
+    "project, including saved OpenStreetMap queries."
 )
 st.caption(
     "OpenStreetMap-derived files are © OpenStreetMap contributors and are "
@@ -86,8 +82,8 @@ for path in files:
 st.markdown(
     """
     **Sources:** Milan NIL boundaries and neighborhood statistics are the files
-    supplied with this project; city populations are provided in the CSV.
-    Place data comes from OpenStreetMap and may be incomplete or change over time.
+    supplied with this project. Place data comes from OpenStreetMap and may be
+    incomplete or change over time.
     """
 )
 
