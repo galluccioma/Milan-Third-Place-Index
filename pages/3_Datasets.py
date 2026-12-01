@@ -22,7 +22,7 @@ def describe_dataset(path: Path) -> str:
     return "Project dataset or saved analysis output."
 
 
-st.set_page_config(page_title="Datasets and Downloads", layout="wide")
+st.set_page_config(page_title="Datasets", layout="wide")
 st.title("Datasets and downloads")
 st.write(
     "Download the boundary, neighborhood population, and place data used by this "

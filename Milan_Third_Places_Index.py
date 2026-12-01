@@ -26,8 +26,8 @@ BOUNDARY_FILE = DATASET_DIR / "nil.geojson"
 STATISTICS_FILE = DATASET_DIR / "ds205_dati_quartieri_2011_2024_.json"
 PLACES_FILE = DATASET_DIR / "milan_osm_third_places.csv"
 
-st.set_page_config(page_title="Milan Third Place Index", page_icon="📍", layout="wide")
-st.title("Milan Third Place Index")
+st.set_page_config(page_title="Milan Third Places Index", page_icon="📍", layout="wide")
+st.title("Milan Third Places Index")
 st.caption(
     "An exploratory view of community gathering places across Milan's 88 "
     "NIL neighborhoods."

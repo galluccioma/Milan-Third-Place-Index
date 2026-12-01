@@ -9,8 +9,11 @@ dependencies = [
     "pandas>=2.0",
     "pydeck>=0.8",
     "requests>=2.31",
+    "sentencepiece>=0.2",
     "shapely>=2.0",
     "streamlit>=1.32",
+    "torch>=2.2",
+    "transformers>=4.41,<5",
 ]
 
 [dependency-groups]
