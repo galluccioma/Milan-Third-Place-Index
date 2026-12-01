@@ -12,7 +12,7 @@ individual files and a ZIP download.
 
 ```bash
 uv sync
-uv run streamlit run Milan_Third_Places_Index.py
+uv run streamlit run app.py
 ```
 
 Run the tests with:
